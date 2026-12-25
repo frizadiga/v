@@ -19,7 +19,7 @@ return {
           -- opt: disable for large files to use v0.12's faster regex fallback
           disable = function(_, buf) -- arg1 is lang, arg2 is bufnr
             local max_filesize = 100 * 1024 -- 100 KB
-            local ok, stats = pcall(vim.loop.fs_stat, vim.api.nvim_buf_get_name(buf))
+            local ok, stats = pcall((vim.uv or vim.loop).fs_stat, vim.api.nvim_buf_get_name(buf))
             if ok and stats and stats.size > max_filesize then
               return true
             end

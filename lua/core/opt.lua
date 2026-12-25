@@ -1,6 +1,12 @@
 -- vim options
 -- see: https://neovim.io/doc/user/options.html or `:help options`
 
+-- Neovim 0.13 deprecates vim.F.if_nil (removed in 0.15). Pinned/archived
+-- plugins (plenary.nvim, telescope-ui-select.nvim) still call it.
+if vim.nonnil and vim.F and vim.F.if_nil then
+  vim.F.if_nil = vim.nonnil
+end
+
 -- @start_section startup screen
 -- disable netrw
 vim.g.loaded_netrw = 1

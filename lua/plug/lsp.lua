@@ -17,6 +17,7 @@ return {
   {
     'williamboman/mason-lspconfig.nvim',
     event = 'VeryLazy',
+    dependencies = { 'williamboman/mason.nvim' },
     opts = {
       auto_install = true,
       ensure_installed = {
@@ -47,6 +48,7 @@ return {
   {
     'neovim/nvim-lspconfig',
     event = 'VeryLazy',
+    dependencies = { 'williamboman/mason-lspconfig.nvim', 'williamboman/mason.nvim' },
     config = function()
       local capabilities = require('blink.cmp').get_lsp_capabilities()
 
@@ -77,6 +79,13 @@ return {
         }
       }
       vim.lsp.config.eslint = {}
+      -- nvim-lspconfig upstream lists filetypes Neovim doesn't define yet (0.13)
+      vim.lsp.config('clangd', {
+        filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
+      })
+      vim.lsp.config('gopls', {
+        filetypes = { 'go', 'gomod', 'gowork' },
+      })
       vim.lsp.config.lua_ls = {
         cmd = { 'lua-language-server' },
         filetypes = { 'lua' },
@@ -106,7 +115,7 @@ return {
           }
         }
       }
-      vim.lsp.config.yamlls = { filetypes = { 'yml', 'yaml' } }
+      vim.lsp.config.yamlls = { filetypes = { 'yaml' } }
       -- disabled for now until issue with runaway pwsh process is resolved
       -- native Linux pwsh required: pwsh.exe blocked by Group Policy on WSL UNC paths.
       -- local mason_path = vim.fn.stdpath('data') .. '/mason/packages/powershell-editor-services'
@@ -129,7 +138,7 @@ return {
           vim.fn.stdpath("data") .. "/mason/bin/nomicfoundation-solidity-language-server",
           "--stdio"
         },
-        filetypes = { 'solidity', 'sol' },
+        filetypes = { 'solidity' },
       }
       -- TODO: enable when mojo-lsp-server is available via mason or use clangd approach
       -- vim.lsp.config.mojo = { cmd = { 'mojo-lsp-server' }, filetypes = { 'mojo', '🔥' } }
@@ -156,7 +165,7 @@ return {
         'html',
         'pyright',
         'lua_ls',
-        'mojo',
+        -- 'mojo', -- disabled until mojo-lsp-server is available
         -- 'powershell_es', -- disabled until runaway pwsh process issue is resolved
         'nginx_language_server',
         'solidity_ls_nomicfoundation',

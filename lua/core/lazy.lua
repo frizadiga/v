@@ -35,6 +35,7 @@ require('lazy').setup({
     { import = 'plug' }, -- load from dir /plugins
   },
   install = { colorscheme = { 'kanagawa-dragon' } },
+  rocks = { enabled = false }, -- no plugins use rockspec; avoids hererocks/luarocks checks
   checker = { enabled = false }, -- automatically check for plugin updates
   performance = {
     rtp = {
