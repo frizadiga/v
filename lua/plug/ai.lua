@@ -8,8 +8,8 @@ return {
     init = function()
       vim.g.llama_config = {
         auto_fim               = true,
-        n_predict              = 128,
-        t_max_predict_ms       = 3500,
+        n_predict              = 64,
+        t_max_predict_ms       = 2000,
 
         keymap_fim_accept_full = "<Tab>",
         keymap_fim_trigger     = "<C-l>f",
